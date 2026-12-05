@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-# Generates both Shadowrocket INI and Clash-compatible YAML outputs.
+# Generates a Clash-compatible YAML from two Zhuhai public node sources.
 import base64, json, os, re, urllib.request
 from urllib.parse import urlsplit, parse_qs, unquote
 import yaml
 
 SOURCES = [
  ("zhuhai_nodes", "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt"),
- ("ermaozi_v2ray", "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt"),
  ("zhuhai_clash", "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml"),
 ]
 TEST_URL = "http://www.gstatic.com/generate_204"
@@ -295,60 +294,7 @@ def main():
         while name in used:
             name=f"{base} {i}"; i+=1
         p["name"]=name; used.add(name)
-    names=[p["name"] for p in nodes]
-    proxies="\n".join(emit(p) for p in nodes)
-    groups=",".join(names)
-    config=f"""# Shadowrocket subscription generated automatically. Free public nodes: use at your own risk.
-[General]
-ipv6 = false
-dns-server = https://1.1.1.1/dns-query,https://8.8.8.8/dns-query
-fallback-dns-server = system
-udp-policy-not-supported-behaviour = REJECT
-skip-proxy = 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, localhost, *.local, captive.apple.com
-tun-excluded-routes = 239.255.255.250/32,224.0.0.251/32,ff02::fb/128
-
-[Proxy]
-{proxies}
-
-[Proxy Group]
-🚀 节点选择 = select,♻️ 自动选择,🔯 故障转移,🔮 负载均衡,DIRECT,{groups}
-♻️ 自动选择 = url-test,{groups},url=http://www.gstatic.com/generate_204,interval=600,tolerance=100,timeout=5
-🔯 故障转移 = fallback,{groups},url=http://www.gstatic.com/generate_204,interval=600,timeout=5
-🔮 负载均衡 = load-balance,{groups},strategy=round-robin,url=http://www.gstatic.com/generate_204,interval=600,timeout=5
-🌍 国外流量 = select,🚀 节点选择,♻️ 自动选择,🔯 故障转移,🔮 负载均衡,DIRECT
-
-[Rule]
-DOMAIN-SUFFIX,baidu.com,DIRECT
-DOMAIN-SUFFIX,qq.com,DIRECT
-DOMAIN-SUFFIX,weixin.qq.com,DIRECT
-DOMAIN-SUFFIX,google.com,🌍 国外流量
-DOMAIN-SUFFIX,youtube.com,🌍 国外流量
-DOMAIN-SUFFIX,googlevideo.com,🌍 国外流量
-DOMAIN-SUFFIX,ytimg.com,🌍 国外流量
-DOMAIN-SUFFIX,tiktok.com,🌍 国外流量
-DOMAIN-SUFFIX,tiktokv.com,🌍 国外流量
-DOMAIN-SUFFIX,tiktokcdn.com,🌍 国外流量
-DOMAIN-SUFFIX,byteoversea.com,🌍 国外流量
-DOMAIN-SUFFIX,ibytedtos.com,🌍 国外流量
-DOMAIN-SUFFIX,ipstatp.com,🌍 国外流量
-DOMAIN-SUFFIX,musical.ly,🌍 国外流量
-DOMAIN-SUFFIX,gecko31-normal-alisg.tiktokv.com,🌍 国外流量
-DOMAIN-SUFFIX,doubleclick.net,REJECT
-DOMAIN-SUFFIX,googlesyndication.com,REJECT
-DOMAIN-SUFFIX,google-analytics.com,REJECT
-DOMAIN-SUFFIX,appsflyer.com,REJECT
-DOMAIN-SUFFIX,adjust.com,REJECT
-DOMAIN-SUFFIX,umeng.com,REJECT
-DOMAIN-SUFFIX,cnzz.com,REJECT
-GEOIP,CN,DIRECT
-FINAL,🌍 国外流量
-
-# Build status:
-# { " | ".join(status) }
-# Unique supported nodes: {len(nodes)}
-"""
     os.makedirs("dist",exist_ok=True)
-    with open("dist/shadowrocket.conf","w",encoding="utf-8") as f: f.write(config)
     with open("dist/shadowrocket.yaml","w",encoding="utf-8") as f: f.write(build_clash_yaml(nodes,status))
     print("Sources: "+"; ".join(status))
     print(f"Unique nodes: {len(nodes)}")
