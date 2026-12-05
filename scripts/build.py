@@ -73,7 +73,6 @@ def from_uri(line):
         return p
     if scheme == "ssr": return None
     p={"name":name,"type":"hysteria2" if scheme=="hy2" else scheme,"server":host,"port":port}
-    if u.username: p["password"]=unquote(u.username)
     if scheme in ("vless","trojan"):
         if scheme=="vless": p["username"]=unquote(u.username or "")
         if scheme=="trojan": p["password"]=unquote(u.username or "")
@@ -149,21 +148,47 @@ def qv(v):
     return s
 
 def emit(p):
-    t=p["type"]; server=p["server"]; port=p["port"]
+    # Shadowrocket uses comma-separated protocol fields, not "type=host:port".
+    t=p["type"]; server=str(p["server"]); port=str(p["port"])
     args=[]
-    mapping={"username":"username","password":"password","cipher":"method","alterId":"alter-id","sni":"sni","flow":"flow","client-fingerprint":"tls-fingerprint","ws-path":"ws-path","ws-headers":"ws-headers","grpc-service-name":"grpc-service-name","reality-public-key":"reality-public-key","reality-short-id":"reality-short-id","obfs":"obfs","obfs-password":"obfs-password","alpn":"alpn","up":"up","down":"down"}
-    for k,v in mapping.items():
-        if p.get(k) not in (None,""):
-            args.append(mapping[k]+"="+qv(p[k]))
+    if t=="ss":
+        if p.get("cipher"): args.append("encrypt-method="+qv(p["cipher"]))
+        if p.get("password") is not None: args.append("password="+qv(p["password"]))
+    elif t=="vmess":
+        if p.get("username"): args.append("username="+qv(p["username"]))
+        args.append("method="+qv(p.get("cipher") or "auto"))
+        args.append("alter-id="+str(p.get("alterId",0)))
+    elif t=="vless":
+        if p.get("username"): args.append("username="+qv(p["username"]))
+        if p.get("flow"): args.append("flow="+qv(p["flow"]))
+    elif t in ("trojan","hysteria","hysteria2","anytls"):
+        if p.get("password") is not None: args.append("password="+qv(p["password"]))
+    elif t in ("socks5","http"):
+        if p.get("username"): args.append("username="+qv(p["username"]))
+        if p.get("password") is not None: args.append("password="+qv(p["password"]))
     if p.get("tls"): args.append("tls=true")
-    if p.get("skip-cert-verify"): args.append("tls-cert-verify=false")
-    if p.get("ws"): args.append("ws=true")
-    if p.get("grpc"): args.append("grpc=true")
-    if p.get("reality-public-key"): args.append("reality=true")
-    if t=="vmess" and not p.get("cipher"): args.append("method=auto")
-    if t in ("ss","vmess","vless","trojan","hysteria","hysteria2","anytls","socks5","http"):
+    if p.get("sni"): args.append("tls-host="+qv(p["sni"]))
+    if p.get("skip-cert-verify"): args.append("tls-verification=false")
+    if p.get("client-fingerprint"): args.append("tls-fingerprint="+qv(p["client-fingerprint"]))
+    if p.get("ws"): 
+        args.append("ws=true")
+        if p.get("ws-path"): args.append("ws-path="+qv(p["ws-path"]))
+        if p.get("ws-headers"): args.append("ws-headers="+qv(p["ws-headers"]))
+    if p.get("grpc"):
+        args.append("grpc=true")
+        if p.get("grpc-service-name"): args.append("grpc-service-name="+qv(p["grpc-service-name"]))
+    if p.get("reality-public-key"):
+        args.append("reality=true")
+        args.append("public-key="+qv(p["reality-public-key"]))
+        if p.get("reality-short-id"): args.append("short-id="+qv(p["reality-short-id"]))
+    if p.get("obfs"): args.append("obfs="+qv(p["obfs"]))
+    if p.get("obfs-password"): args.append("obfs-password="+qv(p["obfs-password"]))
+    if p.get("alpn"): args.append("alpn="+qv(p["alpn"]))
+    if p.get("up"): args.append("up="+qv(p["up"]))
+    if p.get("down"): args.append("down="+qv(p["down"]))
+    if t in ("ss","vmess","vless","trojan","hysteria","hysteria2","anytls","socks5"):
         args.append("udp-relay=true")
-    return clean_name(p["name"],t)+" = "+t+"="+str(server)+":"+str(port)+(", "+", ".join(args) if args else "")
+    return clean_name(p["name"],t)+" = "+t+", "+server+", "+port+(", "+", ".join(args) if args else "")
 
 def main():
     all_nodes=[]; status=[]
