@@ -40,5 +40,6 @@ jobs:
             echo "No changes to publish."
           else
             git commit -m "chore: update proxy subscriptions"
+            git pull --rebase origin main
             git push
           fi
