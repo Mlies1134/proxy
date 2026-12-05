@@ -192,6 +192,71 @@ def emit(p):
         args.append("udp-relay=true")
     return clean_name(p["name"],t)+" = "+t+", "+server+", "+port+(", "+", ".join(args) if args else "")
 
+
+def to_clash(p):
+    t=p["type"]
+    if t not in ("ss","vmess","vless","trojan","socks5","http","hysteria","hysteria2","anytls"):
+        return None
+    x={"name":p["name"],"type":t,"server":p["server"],"port":int(p["port"])}
+    for src,dst in (("cipher","cipher"),("password","password"),("username","uuid"),("alterId","alter-id"),("sni","servername"),("flow","flow"),("client-fingerprint","client-fingerprint"),("skip-cert-verify","skip-cert-verify"),("obfs","obfs"),("obfs-password","obfs-password"),("alpn","alpn"),("up","up"),("down","down")):
+        v=p.get(src)
+        if v is not None and str(v).strip().lower() not in ("","null","none","undefined"):
+            x[dst]=v
+    if t=="vmess":
+        x["uuid"]=p.get("username","")
+        x["alter-id"]=int(p.get("alterId",0) or 0)
+        x["cipher"]=p.get("cipher") or "auto"
+        if p.get("tls"): x["tls"]=True
+    if t=="vless":
+        x["uuid"]=p.get("username","")
+        if p.get("tls"): x["tls"]=True
+        if p.get("reality-public-key"):
+            x["tls"]=True
+            x["reality-opts"]={"public-key":p["reality-public-key"],"short-id":p.get("reality-short-id","")}
+    if t=="ss":
+        x["cipher"]=p.get("cipher","")
+    if t in ("http","socks5") and p.get("username"):
+        x["username"]=p["username"]
+    if p.get("ws"):
+        x["network"]="ws"
+        x["ws-opts"]={"path":p.get("ws-path","/"),"headers":{}}
+        h=p.get("ws-headers","")
+        if h.lower().startswith("host:"): x["ws-opts"]["headers"]["Host"]=h[5:]
+    if p.get("grpc"):
+        x["network"]="grpc"
+        x["grpc-opts"]={"grpc-service-name":p.get("grpc-service-name","")}
+    return x
+
+def build_clash_yaml(nodes, status):
+    names=[p["name"] for p in nodes]
+    proxies=[x for p in nodes if (x:=to_clash(p))]
+    proxy_groups=[
+        {"name":"🚀 节点选择","type":"select","proxies":["♻️ 自动选择","🔯 故障转移","DIRECT"]+names},
+        {"name":"♻️ 自动选择","type":"url-test","proxies":names,"url":"http://www.gstatic.com/generate_204","interval":600,"tolerance":100},
+        {"name":"🔯 故障转移","type":"fallback","proxies":names,"url":"http://www.gstatic.com/generate_204","interval":600},
+        {"name":"🌍 国外流量","type":"select","proxies":["🚀 节点选择","♻️ 自动选择","🔯 故障转移","DIRECT"]}
+    ]
+    rules=[
+        "DOMAIN-SUFFIX,baidu.com,DIRECT","DOMAIN-SUFFIX,qq.com,DIRECT","DOMAIN-SUFFIX,weixin.qq.com,DIRECT",
+        "DOMAIN-SUFFIX,google.com,🌍 国外流量","DOMAIN-SUFFIX,youtube.com,🌍 国外流量",
+        "DOMAIN-SUFFIX,googlevideo.com,🌍 国外流量","DOMAIN-SUFFIX,ytimg.com,🌍 国外流量",
+        "DOMAIN-SUFFIX,tiktok.com,🌍 国外流量","DOMAIN-SUFFIX,tiktokv.com,🌍 国外流量",
+        "DOMAIN-SUFFIX,tiktokcdn.com,🌍 国外流量","DOMAIN-SUFFIX,byteoversea.com,🌍 国外流量",
+        "DOMAIN-SUFFIX,ibytedtos.com,🌍 国外流量","DOMAIN-SUFFIX,ipstatp.com,🌍 国外流量",
+        "DOMAIN-SUFFIX,musical.ly,🌍 国外流量","DOMAIN-SUFFIX,doubleclick.net,REJECT",
+        "DOMAIN-SUFFIX,googlesyndication.com,REJECT","DOMAIN-SUFFIX,google-analytics.com,REJECT",
+        "DOMAIN-SUFFIX,appsflyer.com,REJECT","DOMAIN-SUFFIX,adjust.com,REJECT",
+        "DOMAIN-SUFFIX,umeng.com,REJECT","DOMAIN-SUFFIX,cnzz.com,REJECT",
+        "GEOIP,CN,DIRECT","MATCH,🌍 国外流量"
+    ]
+    doc={"mixed-port":7890,"allow-lan":False,"mode":"rule","log-level":"warning","ipv6":False,
+         "dns":{"enable":True,"listen":"127.0.0.1:1053","enhanced-mode":"fake-ip",
+                "nameserver":["https://1.1.1.1/dns-query","https://8.8.8.8/dns-query"],
+                "fallback":["https://8.8.8.8/dns-query"]},
+         "proxies":proxies,"proxy-groups":proxy_groups,"rules":rules}
+    doc["# build-status"]="; ".join(status)+f"; unique supported nodes: {len(proxies)}"
+    return yaml.safe_dump(doc,allow_unicode=True,sort_keys=False,default_flow_style=False)
+
 def main():
     all_nodes=[]; status=[]
     for label,url in SOURCES:
@@ -215,6 +280,8 @@ def main():
             status.append(f"{label}: fetch/parse failed ({type(e).__name__})")
     unique={}
     for p in all_nodes:
+        if str(p.get("server","")).lower()=="brd.superproxy.io":
+            continue
         k=key(p)
         if k not in unique: unique[k]=p
     nodes=list(unique.values())
@@ -281,6 +348,7 @@ FINAL,🌍 国外流量
 """
     os.makedirs("dist",exist_ok=True)
     with open("dist/shadowrocket.conf","w",encoding="utf-8") as f: f.write(config)
+    with open("dist/shadowrocket.yaml","w",encoding="utf-8") as f: f.write(build_clash_yaml(nodes,status))
     print("Sources: "+"; ".join(status))
     print(f"Unique nodes: {len(nodes)}")
 
