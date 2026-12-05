@@ -42,7 +42,7 @@ def from_uri(line):
         obj = json.loads(b64decode(line.split("://",1)[1]))
         net = obj.get("net","tcp")
         p = {"name":clean_name(obj.get("ps"),"vmess"),"type":"vmess","server":obj.get("add"),"port":int(obj.get("port",0)),"username":obj.get("id"),"alterId":int(obj.get("aid",0) or 0),"cipher":obj.get("scy","auto")}
-        if obj.get("tls") == "tls": p.update({"tls":True,"servername":obj.get("sni") or obj.get("host")})
+        if obj.get("tls") == "tls": p.update({"tls":True,"sni":obj.get("sni") or obj.get("host")})
         if net == "ws": p.update({"ws":True,"ws-path":obj.get("path","/"),"ws-headers":("Host:"+obj["host"]) if obj.get("host") else ""})
         elif net == "grpc": p.update({"grpc":True,"grpc-service-name":obj.get("path") or obj.get("serviceName","")})
         elif net == "tcp" and obj.get("type") == "http": p.update({"http-obfs":True})
@@ -161,13 +161,13 @@ def emit(p):
         args.append("method="+qv(p.get("cipher") or "auto"))
         args.append("alter-id="+str(p.get("alterId",0)))
     elif t=="vless":
-        if p.get("username"): args.append("username="+qv(p["username"]))
-        if p.get("flow"): args.append("flow="+qv(p["flow"]))
+        if valid(p.get("username")): args.append("username="+qv(p["username"]))
+        if valid(p.get("flow")): args.append("flow="+qv(p["flow"]))
     elif t in ("trojan","hysteria","hysteria2","anytls"):
         if valid(p.get("password")): args.append("password="+qv(p["password"]))
     elif t in ("socks5","http"):
-        if p.get("username"): args.append("username="+qv(p["username"]))
-        if p.get("password") is not None: args.append("password="+qv(p["password"]))
+        if valid(p.get("username")): args.append("username="+qv(p["username"]))
+        if valid(p.get("password")): args.append("password="+qv(p["password"]))
     if p.get("tls"): args.append("tls=true")
     if p.get("sni"): args.append("tls-host="+qv(p["sni"]))
     if p.get("skip-cert-verify"): args.append("tls-verification=false")
