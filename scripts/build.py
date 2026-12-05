@@ -151,18 +151,20 @@ def emit(p):
     # Shadowrocket uses comma-separated protocol fields, not "type=host:port".
     t=p["type"]; server=str(p["server"]); port=str(p["port"])
     args=[]
+    def valid(v):
+        return v is not None and str(v).strip().lower() not in ("", "null", "none", "undefined")
     if t=="ss":
-        if p.get("cipher"): args.append("encrypt-method="+qv(p["cipher"]))
-        if p.get("password") is not None: args.append("password="+qv(p["password"]))
+        if valid(p.get("cipher")): args.append("encrypt-method="+qv(p["cipher"]))
+        if valid(p.get("password")): args.append("password="+qv(p["password"]))
     elif t=="vmess":
-        if p.get("username"): args.append("username="+qv(p["username"]))
+        if valid(p.get("username")): args.append("username="+qv(p["username"]))
         args.append("method="+qv(p.get("cipher") or "auto"))
         args.append("alter-id="+str(p.get("alterId",0)))
     elif t=="vless":
         if p.get("username"): args.append("username="+qv(p["username"]))
         if p.get("flow"): args.append("flow="+qv(p["flow"]))
     elif t in ("trojan","hysteria","hysteria2","anytls"):
-        if p.get("password") is not None: args.append("password="+qv(p["password"]))
+        if valid(p.get("password")): args.append("password="+qv(p["password"]))
     elif t in ("socks5","http"):
         if p.get("username"): args.append("username="+qv(p["username"]))
         if p.get("password") is not None: args.append("password="+qv(p["password"]))
