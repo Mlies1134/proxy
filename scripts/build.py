@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generates both Shadowrocket INI and Clash-compatible YAML outputs.
 import base64, json, os, re, urllib.request
 from urllib.parse import urlsplit, parse_qs, unquote
 import yaml
