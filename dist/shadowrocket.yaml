@@ -13,88 +13,122 @@ dns:
   fallback:
   - https://8.8.8.8/dns-query
 proxies:
+- name: US - zhuhai.uk
+  type: http
+  server: fan.365747.xyz
+  port: 443
+  username: 'null'
+- name: HK - zhuhai.uk
+  type: socks5
+  server: 47.243.173.50
+  port: 11211
+  password: '111'
+  uuid: '111'
+  username: '111'
+- name: LT - zhuhai.uk
+  type: vless
+  server: 13.141.36.121
+  port: 443
+  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
+  servername: bdc5a0t.lt1.h1clayd.click
+  client-fingerprint: chrome
+  tls: true
+  reality-opts:
+    public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
+    short-id: 0b7a02ad3ef5b4e3
 - name: TH - zhuhai.uk
   type: socks5
-  server: 87.81.70.239
-  port: 42000
-  password: Ksnervw2
-  uuid: user2523
-  username: user2523
-- name: NL - zhuhai.uk
-  type: http
-  server: 84.17.47.126
-  port: 9002
-- name: SG - zhuhai.uk
-  type: http
-  server: 154.26.139.24
-  port: 443
-- name: JP - zhuhai.uk
-  type: http
-  server: fan.571589.xyz
-  port: 443
-- name: BR - zhuhai.uk
-  type: http
-  server: 134.65.17.77
-  port: 443
-- name: TH - zhuhai.uk 02
-  type: socks5
-  server: 82.47.154.48
-  port: 42000
-  password: KsySvCAP
-  uuid: userMGEj
-  username: userMGEj
-- name: ID - zhuhai.uk
-  type: http
-  server: 103.86.117.202
-  port: 443
-- name: US - zhuhai.uk 05
-  type: http
-  server: 138.199.35.196
-  port: 9002
-- name: TH - zhuhai.uk 03
-  type: socks5
-  server: 151.246.108.70
+  server: 151.246.108.99
   port: 42000
   password: fAgE2jqK
   uuid: h87527jJ
   username: h87527jJ
-- name: US - zhuhai.uk 06
-  type: http
-  server: 138.199.35.195
-  port: 9002
-- name: HK - zhuhai.uk
-  type: http
-  server: fan.240104.xyz
-  port: 443
-- name: US - zhuhai.uk 10
-  type: http
-  server: 137.175.22.98
-  port: 443
 - name: DE - zhuhai.uk
   type: http
-  server: by-us-fmt-5-edge-3.bringyour.com
-  port: 7149
-  password: x
-  uuid: 06H2VKML2KPC2B9GQEGFJRQSMRKIMD8SL0I26NHFOLFM14JL899V5EHEN4
-  username: 06H2VKML2KPC2B9GQEGFJRQSMRKIMD8SL0I26NHFOLFM14JL899V5EHEN4
-- name: AU - zhuhai.uk
+  server: 130.17.13.234
+  port: 8443
+- name: DE - zhuhai.uk 02
   type: http
-  server: 150.230.14.159
+  server: 149.36.50.1
   port: 443
-- name: VN - zhuhai.uk
-  type: socks5
-  server: 221.133.22.51
-  port: 62000
-  password: 480w0Yy4
-  uuid: KUs4xRXd
-  username: KUs4xRXd
 - name: DE - zhuhai.uk 03
+  type: vless
+  server: 71b840t.de7.h1clayd.click
+  port: 443
+  uuid: 26843758-24de-4f76-b5d0-624038e353c4
+  servername: 71b840t.de7.h1clayd.click
+  client-fingerprint: edge
+  tls: true
+  reality-opts:
+    public-key: 3wFF83gtIA0sXj-6GGCAa--oQbSr0MVUj0FBc-0QmiE
+    short-id: e572b6579ea525d4
+- name: TH - zhuhai.uk 02
+  type: socks5
+  server: 151.246.108.20
+  port: 42000
+  password: fAgE2jqK
+  uuid: h87527jJ
+  username: h87527jJ
+- name: TH - zhuhai.uk 03
+  type: socks5
+  server: 82.47.152.95
+  port: 42000
+  password: Ks4Iab43
+  uuid: userLjVB
+  username: userLjVB
+- name: DE - zhuhai.uk 04
+  type: http
+  server: 176.94.74.21
+  port: 443
+- name: ES - zhuhai.uk
+  type: http
+  server: 80.24.34.107
+  port: 8090
+- name: ES - zhuhai.uk 02
+  type: vless
+  server: 196.242.3.9
+  port: 443
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  servername: c12d96t.es7.h1clayd.click
+  client-fingerprint: chrome
+  tls: true
+  reality-opts:
+    public-key: 9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w
+    short-id: 81aa48dc17a132ee
+- name: TH - zhuhai.uk 04
+  type: socks5
+  server: 87.83.236.228
+  port: 62000
+  password: -D3s0GRfhYcd9Z4vaBy04ina
+  uuid: ks8783236c597
+  username: ks8783236c597
+- name: US - zhuhai.uk 05
+  type: http
+  server: 138.199.35.204
+  port: 9002
+- name: NL - zhuhai.uk
+  type: http
+  server: 5.2.73.112
+  port: 443
+- name: TH - zhuhai.uk 05
+  type: socks5
+  server: 168.222.8.78
+  port: 42000
+  password: ao3W5ZML
+  uuid: JPjarpW3
+  username: JPjarpW3
+- name: US - zhuhai.uk 07
+  type: http
+  server: 138.199.35.207
+  port: 9002
+  username: 'null'
+- name: DE - zhuhai.uk 03 2
   type: ss
   server: 54.75.77.67
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
   password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
-- name: DE - zhuhai.uk 02
+- name: DE - zhuhai.uk 02 2
   type: ss
   server: 47.254.148.169
   port: 443
@@ -106,7 +140,7 @@ proxies:
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
   password: hoP8ftzPtTdmxjHsMrlUUfttNki14By/4IjOBl8mF0o=
-- name: DE - zhuhai.uk 04
+- name: DE - zhuhai.uk 04 2
   type: ss
   server: 89.127.3.124
   port: 443
@@ -195,62 +229,64 @@ proxies:
   reality-opts:
     public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
     short-id: e1fe01eaac657173
+- name: US - zhuhai.uk 2
+  type: http
+  server: fan.365747.xyz
+  port: 443
+  servername: fan.365747.xyz
+  skip-cert-verify: true
+  username: 'null'
+- name: DE - zhuhai.uk 04 3
+  type: http
+  server: 176.94.74.21
+  port: 443
+  servername: 176.94.74.21
+  skip-cert-verify: true
 - name: NL - zhuhai.uk 2
   type: http
-  server: 84.17.47.126
-  port: 9002
-  servername: 84.17.47.126
-  skip-cert-verify: true
-- name: JP - zhuhai.uk 2
-  type: http
-  server: fan.571589.xyz
+  server: 5.2.73.112
   port: 443
-  servername: fan.571589.xyz
-- name: BR - zhuhai.uk 2
-  type: http
-  server: 134.65.17.77
-  port: 443
-  servername: 134.65.17.77
+  servername: 5.2.73.112
   skip-cert-verify: true
-- name: DE - zhuhai.uk 2
+- name: ES - zhuhai.uk 03
   type: http
-  server: by-us-fmt-5-edge-3.bringyour.com
-  port: 7149
-  password: x
-  uuid: 06H2VKML2KPC2B9GQEGFJRQSMRKIMD8SL0I26NHFOLFM14JL899V5EHEN4
-  servername: by-us-fmt-5-edge-3.bringyour.com
-  username: 06H2VKML2KPC2B9GQEGFJRQSMRKIMD8SL0I26NHFOLFM14JL899V5EHEN4
+  server: 80.24.34.107
+  port: 8090
+  servername: 80.24.34.107
+  skip-cert-verify: true
+- name: JP - zhuhai.uk
+  type: socks5
+  server: 101.36.104.239
+  port: 10808
+- name: JP - zhuhai.uk 02
+  type: socks5
+  server: 103.248.150.50
+  port: 42000
+  password: EGJDy5Kg
+  uuid: paZFN3JA
+  username: paZFN3JA
 - name: KR - zhuhai.uk
   type: socks5
   server: 121.169.46.116
   port: 1090
 - name: KR - zhuhai.uk 02
   type: socks5
-  server: 183.106.215.208
-  port: 1080
-- name: IL - zhuhai.uk
-  type: vless
-  server: 196.242.10.64
+  server: 121.169.46.116
+  port: 1090
+  uuid: Og%3D%3D
+  username: Og%3D%3D
+- name: SG - zhuhai.uk
+  type: socks5
+  server: 66.80.2.252
+  port: 62000
+  password: c0a34a
+  uuid: usereb7d
+  username: usereb7d
+- name: SG - zhuhai.uk 02
+  type: http
+  server: 154.26.139.24
   port: 443
-  uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
-  servername: 805c0et.il1.safetunn.shop
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
   skip-cert-verify: true
-  tls: true
-  reality-opts:
-    public-key: _PmAltJdmbTFK8AH3rdXjDki7uCLFhfQ3ZNdTY3lUjQ
-    short-id: f29a40c384d08fe7
-- name: US - zhuhai.uk 12
-  type: vless
-  server: 47.77.239.41
-  port: 443
-  uuid: cb42c4e1-bf58-4236-b2ca-80683b1f2562
-  servername: 47.77.239.41
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  skip-cert-verify: true
-  tls: true
 - name: IT - zhuhai.uk
   type: ss
   server: 202.50.253.72
@@ -270,25 +306,27 @@ proxy-groups:
   - ♻️ 自动选择
   - 🔯 故障转移
   - DIRECT
-  - TH - zhuhai.uk
-  - NL - zhuhai.uk
-  - SG - zhuhai.uk
-  - JP - zhuhai.uk
-  - BR - zhuhai.uk
-  - TH - zhuhai.uk 02
-  - ID - zhuhai.uk
-  - US - zhuhai.uk 05
-  - TH - zhuhai.uk 03
-  - US - zhuhai.uk 06
+  - US - zhuhai.uk
   - HK - zhuhai.uk
-  - US - zhuhai.uk 10
+  - LT - zhuhai.uk
+  - TH - zhuhai.uk
   - DE - zhuhai.uk
-  - AU - zhuhai.uk
-  - VN - zhuhai.uk
-  - DE - zhuhai.uk 03
   - DE - zhuhai.uk 02
-  - DE - zhuhai.uk 01
+  - DE - zhuhai.uk 03
+  - TH - zhuhai.uk 02
+  - TH - zhuhai.uk 03
   - DE - zhuhai.uk 04
+  - ES - zhuhai.uk
+  - ES - zhuhai.uk 02
+  - TH - zhuhai.uk 04
+  - US - zhuhai.uk 05
+  - NL - zhuhai.uk
+  - TH - zhuhai.uk 05
+  - US - zhuhai.uk 07
+  - DE - zhuhai.uk 03 2
+  - DE - zhuhai.uk 02 2
+  - DE - zhuhai.uk 01
+  - DE - zhuhai.uk 04 2
   - FR - zhuhai.uk 03
   - FR - zhuhai.uk 02
   - NL - zhuhai.uk 01
@@ -296,38 +334,42 @@ proxy-groups:
   - FR - zhuhai.uk 01
   - ES - zhuhai.uk 01
   - NL - zhuhai.uk 02
+  - US - zhuhai.uk 2
+  - DE - zhuhai.uk 04 3
   - NL - zhuhai.uk 2
-  - JP - zhuhai.uk 2
-  - BR - zhuhai.uk 2
-  - DE - zhuhai.uk 2
+  - ES - zhuhai.uk 03
+  - JP - zhuhai.uk
+  - JP - zhuhai.uk 02
   - KR - zhuhai.uk
   - KR - zhuhai.uk 02
-  - IL - zhuhai.uk
-  - US - zhuhai.uk 12
+  - SG - zhuhai.uk
+  - SG - zhuhai.uk 02
   - IT - zhuhai.uk
   - IT - zhuhai.uk 02
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - TH - zhuhai.uk
-  - NL - zhuhai.uk
-  - SG - zhuhai.uk
-  - JP - zhuhai.uk
-  - BR - zhuhai.uk
-  - TH - zhuhai.uk 02
-  - ID - zhuhai.uk
-  - US - zhuhai.uk 05
-  - TH - zhuhai.uk 03
-  - US - zhuhai.uk 06
+  - US - zhuhai.uk
   - HK - zhuhai.uk
-  - US - zhuhai.uk 10
+  - LT - zhuhai.uk
+  - TH - zhuhai.uk
   - DE - zhuhai.uk
-  - AU - zhuhai.uk
-  - VN - zhuhai.uk
-  - DE - zhuhai.uk 03
   - DE - zhuhai.uk 02
-  - DE - zhuhai.uk 01
+  - DE - zhuhai.uk 03
+  - TH - zhuhai.uk 02
+  - TH - zhuhai.uk 03
   - DE - zhuhai.uk 04
+  - ES - zhuhai.uk
+  - ES - zhuhai.uk 02
+  - TH - zhuhai.uk 04
+  - US - zhuhai.uk 05
+  - NL - zhuhai.uk
+  - TH - zhuhai.uk 05
+  - US - zhuhai.uk 07
+  - DE - zhuhai.uk 03 2
+  - DE - zhuhai.uk 02 2
+  - DE - zhuhai.uk 01
+  - DE - zhuhai.uk 04 2
   - FR - zhuhai.uk 03
   - FR - zhuhai.uk 02
   - NL - zhuhai.uk 01
@@ -335,14 +377,16 @@ proxy-groups:
   - FR - zhuhai.uk 01
   - ES - zhuhai.uk 01
   - NL - zhuhai.uk 02
+  - US - zhuhai.uk 2
+  - DE - zhuhai.uk 04 3
   - NL - zhuhai.uk 2
-  - JP - zhuhai.uk 2
-  - BR - zhuhai.uk 2
-  - DE - zhuhai.uk 2
+  - ES - zhuhai.uk 03
+  - JP - zhuhai.uk
+  - JP - zhuhai.uk 02
   - KR - zhuhai.uk
   - KR - zhuhai.uk 02
-  - IL - zhuhai.uk
-  - US - zhuhai.uk 12
+  - SG - zhuhai.uk
+  - SG - zhuhai.uk 02
   - IT - zhuhai.uk
   - IT - zhuhai.uk 02
   url: http://www.gstatic.com/generate_204
@@ -384,5 +428,5 @@ rules:
 - DOMAIN-SUFFIX,cnzz.com,REJECT
 - GEOIP,CN,DIRECT
 - MATCH,🌍 国外流量
-'# build-status': 'zhuhai_nodes: 35 parsed; zhuhai_clash: 41 parsed; unique supported
-  nodes: 36'
+'# build-status': 'zhuhai_nodes: 33 parsed; zhuhai_clash: 38 parsed; unique supported
+  nodes: 40'
